@@ -1,15 +1,13 @@
 # homebrew-tap
 
-Homebrew tap for [Nollpost](https://github.com/Hessius/nollpost) and related tools.
+Homebrew tap for [Nollpost](https://github.com/Hessius/nollpost).
 
 ## Installation
 
 ```bash
-# Once v0.1.0 is tagged:
+brew tap hessius/tap
+brew trust hessius/tap   # required once on Homebrew 7.0+
 brew install hessius/tap/nollpost
-
-# Install latest main directly today:
-brew install --HEAD hessius/tap/nollpost
 ```
 
 After installation:
