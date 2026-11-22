@@ -1,8 +1,8 @@
 class Nollpost < Formula
   desc "Zero-token multi-inbox Apple Mail triage board and Playwright unsubscribe runner"
   homepage "https://github.com/Hessius/nollpost"
-  url "https://github.com/Hessius/nollpost/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "9bd3c5edcc0d0bc955ae63d879e3a28358c0be449b5823a4e120343c297ad355"
+  url "https://github.com/hessius/nollpost/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "a7397c8d9c66fcf29d4fe6b453a68c8d202a1dfc7586566271796012b8556788"
   license "MIT"
   head "https://github.com/Hessius/nollpost.git", branch: "main"
 
@@ -32,12 +32,16 @@ class Nollpost < Formula
     target_arch = Hardware::CPU.intel? ? "x86_64" : "arm64"
     system "/usr/bin/swiftc", "-O", "-parse-as-library",
            "-target", "#{target_arch}-apple-macos13.0",
-           "-framework", "Cocoa", "-framework", "ApplicationServices",
+           "-framework", "Cocoa", "-framework", "ApplicationServices", "-framework", "ServiceManagement",
            (buildpath/"macos/NollpostMenuBar/main.swift").to_s,
            "-o", (app_contents/"MacOS/Nollpost").to_s
 
     head_ver = (buildpath/"pyproject.toml").read[/^version\s*=\s*"([^"]+)"/, 1]
-    app_ver = build.head? ? (head_ver || "0.1.0") : version.to_s
+    app_ver = if build.head?
+      head_ver || "0.2.0"
+    else
+      version.to_s
+    end
     plist = (buildpath/"macos/NollpostMenuBar/Info.plist").read
     plist = plist.gsub(%r{(<key>CFBundleShortVersionString</key>\s*<string>)[^<]*(</string>)}, "\\1#{app_ver}\\2")
     plist = plist.gsub(%r{(<key>CFBundleVersion</key>\s*<string>)[^<]*(</string>)}, "\\1#{app_ver}\\2")
