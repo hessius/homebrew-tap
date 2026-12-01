@@ -1,8 +1,8 @@
 class Nollpost < Formula
   desc "Zero-token multi-inbox Apple Mail triage board and Playwright unsubscribe runner"
   homepage "https://github.com/Hessius/nollpost"
-  url "https://github.com/Hessius/nollpost/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "e8a8baf46f4f21a5cbc17dfae60617da1b40fa4a7f44877fdcaa7710984d959f"
+  url "https://github.com/Hessius/nollpost/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "ce47ee23ede96bb0f44e34a87cd26fe00bba4f97bba762eb06c17f9dd28efc27"
   license "MIT"
   head "https://github.com/Hessius/nollpost.git", branch: "main"
 
@@ -38,7 +38,7 @@ class Nollpost < Formula
 
     head_ver = (buildpath/"pyproject.toml").read[/^version\s*=\s*"([^"]+)"/, 1]
     app_ver = if build.head?
-      head_ver || "0.5.0"
+      head_ver || "0.5.1"
     else
       version.to_s
     end
