@@ -1,8 +1,8 @@
 class Nollpost < Formula
   desc "Zero-token multi-inbox Apple Mail triage board and Playwright unsubscribe runner"
   homepage "https://github.com/Hessius/nollpost"
-  url "https://github.com/hessius/nollpost/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "a7397c8d9c66fcf29d4fe6b453a68c8d202a1dfc7586566271796012b8556788"
+  url "https://github.com/Hessius/nollpost/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "e8a8baf46f4f21a5cbc17dfae60617da1b40fa4a7f44877fdcaa7710984d959f"
   license "MIT"
   head "https://github.com/Hessius/nollpost.git", branch: "main"
 
@@ -38,7 +38,7 @@ class Nollpost < Formula
 
     head_ver = (buildpath/"pyproject.toml").read[/^version\s*=\s*"([^"]+)"/, 1]
     app_ver = if build.head?
-      head_ver || "0.2.0"
+      head_ver || "0.5.0"
     else
       version.to_s
     end
@@ -66,14 +66,15 @@ class Nollpost < Formula
       Nollpost Chromium binaries are stored in:
         #{var}/nollpost/ms-playwright
 
-      Run first-time setup and verify Apple Mail permissions:
+      Nollpost.app is built inside Homebrew's Cellar because Homebrew cannot write
+      directly into /Applications during formula installation.
+
+      Run first-time setup (confirms Archive folders and offers the optional menu-bar app):
         nollpost setup
         nollpost doctor
 
-      Launch the optional macOS menu-bar wrapper:
-        open #{opt_prefix}/Nollpost.app
-      Or copy to /Applications:
-        ditto #{opt_prefix}/Nollpost.app /Applications/Nollpost.app
+      Or install & launch the optional macOS menu-bar app directly anytime:
+        nollpost app
     EOS
   end
 
